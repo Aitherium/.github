@@ -5,9 +5,9 @@ works in, and the tools it works with.
 
 Every brick below **installs on its own, runs offline, and needs no account.**
 
-![bricks](https://img.shields.io/badge/bricks-72-4c6ef5)
-![publishing metrics](https://img.shields.io/badge/publishing%20live%20metrics-69%2F72-4c6ef5)
-![planned](https://img.shields.io/badge/named%20%26%20not%20yet%20built-19-8a8a99)
+![bricks](https://img.shields.io/badge/bricks-89-4c6ef5)
+![publishing metrics](https://img.shields.io/badge/publishing%20live%20metrics-68%2F89-4c6ef5)
+![planned](https://img.shields.io/badge/named%20%26%20not%20yet%20built-4-8a8a99)
 
 ➤ **[Browse the whole ecosystem](https://aitherium.github.io/)** — live, from each repo's own manifest.
 
@@ -15,10 +15,10 @@ Every brick below **installs on its own, runs offline, and needs no account.**
 
 ## The bricks, in layers
 
-**`awharness`** — the super agent harness. One name for the kit, the shell and the bricks an agent works with, taken together. It is a harness that sits above other harnesses: the shell drives Claude Code, Codex and the rest as real products, and the bricks give every one of them the same memory, jobs, leases, permits and tools.
+**`awharness`** — the super agent harness. One name for the kit, the shell and the bricks an agent works with, taken together. It is a harness that sits above other harnesses: the shell drives Google Antigravity, Claude Code, Codex and the rest as real products, and the bricks give every one of them the same memory, jobs, leases, permits and tools.
 
-- **Today:** There is no single install. `pip install awdk` and `npm i -g @aitherium/awsh` are two commands, and each other brick installs on its own line. `adk harness parts` reads this list and reports which parts this machine has, at what version, and the install line for each one it lacks.
-- **Planned, not built:** One install command that brings the composed bricks up together, and one process that starts them. Neither exists; nothing by this name is published.
+- **Today:** Turnkey one-line installers (`curl -fsSL https://aitherium.com/install.sh | sh` on macOS/Linux, `irm https://aitherium.com/install.ps1 | iex` on Windows, or zero-Python `uv` via `awdk/install/install.{sh,ps1}`) install `awdk`, wire the wizard, and `adk harness up` brings up the local harness daemons (`hookd`, `awsh`, `aw-hub`), checks installed bricks (`adk harness parts`), and auto-wires detected coding agents (`adk antigravity setup`, `adk claude setup`). Individual optional bricks also install standalone (`pip install awdk`, `npm i -g @aitherium/awsh`).
+- **Planned, not built:** One umbrella installer package that installs every composed brick together under the `awharness` name. Nothing by that package name is published yet.
 - **Composed (11, bold below):** `awdk` `awsh` `awskills` `awm` `awgraph` `awrun` `awrise` `awgit` `awpermit` `awrelay` `awnode`
 
 It is one of a family:
@@ -56,37 +56,54 @@ Products built from these bricks:
 | product | reads as | what it is | try it | page |
 |---|---|---|---|---|
 | **`awtab`** | Aither World Tab | A whole agent in one browser tab | [aitherium.com/gobbonet/chat.html](https://aitherium.com/gobbonet/chat.html) | [https://aitherium.com/awtab](https://aitherium.com/awtab) |
+| **`awzeal`** | Aither World Zeal | The 1.2 MB sovereign inference engine (Zeal Core · Zeal Forge · Zeal Web · Zeal Gate) | [blog.aitherium.com/blog/awzeal-blackwell-cuda-zero-copy-spark-5090](https://blog.aitherium.com/blog/awzeal-blackwell-cuda-zero-copy-spark-5090) | [https://aitherium.com/awzeal](https://aitherium.com/awzeal) |
 
-**`awtab`** — One browser tab runs a 1-bit language model on the visitor's GPU through WebGPU, a tool-calling agent loop and an on-device embedder. There is no inference server: the model, the tools and the search all run inside the tab.
+**`awtab`** — One browser tab runs a 1-bit or ternary language model on the visitor's GPU through WebGPU (or zero-libc WebCPU WASM fallback), a tool-calling agent loop, an on-device embedder, and a real Linux 7.x kernel sandbox compiled to WebAssembly (pithings/unkernel). There is no inference server: the model, the tools, the search, and the Linux sandbox all run inside the tab.
 
-- **Today:** Live in a WebGPU browser at aitherium.com/gobbonet/chat.html. Two model sizes from PrismML's Bonsai family (1.7B and 4B) download once and the browser caches them; the tools run in a worker inside the tab. It has been measured on one GPU class only.
+- **Today:** Live in a WebGPU browser at aitherium.com/gobbonet/chat.html and aitherium.com/os/. PrismML Bonsai models (1.7B, 4B, and 27B PQ2_0) run on the visitor's GPU with 4-bit KV quantization; pithings/unkernel (Linux 7.3.4+ aarch64 WASM, dynamically loaded with MIT + GPL-2.0-only licences) powers the linux_exec agent tool and Terminal linux mode.
 - **Planned, not built:** Reloading with no network, the smaller 384-d embedder in the tab, and measurements on more than one class of GPU. None of these is done yet. awtab is a page, not a package: nothing by this name is on npm or PyPI.
-- **Claim, checked 2026-11-13:** As of 13 November 2026 we found no other browser stack that runs a 1-bit model, a tool-calling agent loop and an on-device embedder together in one tab, with no inference server.
-- **Limit:** It needs a browser with WebGPU and a GPU it can use.
-- **Limit:** The first load downloads 248 MB (1.7B) to 572 MB (4B) before the first answer; after that the browser cache serves it.
+- **Claim, checked 2026-11-28:** As of 28 November 2026 we found no other browser stack that runs a 1-bit or ternary model, a tool-calling agent loop, an on-device embedder, and a real Linux 7.x WASM kernel sandbox together in one tab, with no inference server.
+- **Limit:** It needs a browser with WebGPU for GPU speeds (WebCPU WASM fallback runs on CPU-only devices).
+- **Limit:** The first load downloads 248 MB (1.7B) to 950 MB (4B) before the first answer; after that the browser cache serves it.
 - **Limit:** Search downloads its embedder (the 1024-d one) the first time it is used.
-- **Limit:** Measured on one GPU class only, and reloading with no network has not been tested.
-- **Built from:** `awkit`; not bricks: `webml-runtime` (library) · `tab-tool-loop` (library) · `tab-embedder` (module) · `gobbonet-chat` (module)
-- `webml-runtime` (library, not a brick): Runs the 1-bit model on the visitor's GPU through WebGPU. Proprietary, and withheld from the public awkit package.
+- **Limit:** Measured on one GPU class (RTX 5090 Blackwell) only, and reloading with no network has not been tested.
+- **Built from:** `awkit`; not bricks: `webml-runtime` (library) · `tab-tool-loop` (library) · `tab-linux-sandbox` (module) · `tab-embedder` (module) · `gobbonet-chat` (module)
+- `webml-runtime` (library, not a brick): Runs the 1-bit and ternary models on the visitor's GPU through WebGPU. Proprietary, and withheld from the public awkit package.
 - `tab-tool-loop` (library, not a brick): The agent loop in the tab — the model asks for a tool, a worker runs it, the answer goes back to the model.
+- `tab-linux-sandbox` (module, not a brick): Boots pithings/unkernel (Linux 7.3.4+ aarch64 in WebAssembly, dynamically loaded from /unkernel/web.mjs) inside the tab for linux_exec and Terminal linux mode.
 - `tab-embedder` (module, not a brick): Turns text into vectors on the visitor's GPU, inside the tab, so search needs no embedding server.
 - `gobbonet-chat` (module, not a brick): The chat page people open, wired to the model, the tools and the embedder in the tab.
 
+**`awzeal`** — Aither Zeal (awzeal) is a 1.2 MB zero-dependency ternary/1-bit inference runtime family spanning four execution targets: Zeal Core (87 KB x86_64 / 134 KB zero-libc ARM64 for desktop CPU, Pixel 10, and WASM Linux), Zeal Forge (full-GPU-resident Blackwell/Ada CUDA for RTX 5090, RTX 4070, and zero-copy unified DGX Spark), Zeal Web (WebGPU browser inference), and Zeal Gate (N-candidate subset router scoring). Deployed across fleets via AitherZero playbooks, awsh, and Aither Handoff.
+
+- **Today:** Live-verified end-to-end on RTX 5090 (sm_120: 108.57 tok/s 4B in 1.03 GiB VRAM, 45.78 tok/s 27B in 6.73 GiB VRAM, 4.34x subset router speedup), ARM64 DGX Spark (sm_121: 82.59 tok/s p50 AitherZeal-35B-v2 in 9.04 GiB zero-copy unified), and Pixel 10 ARM64 (134 KB zero-libc .so). awzeal-core v1.0.0 is Apache-2.0; v1.1.0+ is dual-licensed AGPL-3.0 + Aitherium Commercial License.
+- **Planned, not built:** awzeal-core v1.2: per-request LoRA GGUF loading (issue #2), multi-turn prefix KV/state cache + official Windows CUDA CI binaries (issue #3), and Qwen4-35B-A3B LoRA trainer + adapter.gguf converter (issue #4).
+- **Claim, checked 2026-12-08:** As of 8 December 2026 Aither Zeal serves 1-bit/ternary 4B, 27B, and 35B-A3B MoE models in minimal zero-libc runtimes on RTX 5090, DGX Spark (82.59 tok/s p50 batch=1 with prefix KV cache), Pixel 10 ARM64, and browser WebGPU.
+- **Limit:** Official signed Windows CUDA CI binaries are still tracked in Aitherium/awzeal-core#3 (Linux x86_64 + ARM64 + Android ARM64 ship today).
+- **Limit:** Per-request LoRA GGUF hot-swapping and top-k logprobs are tracked in Aitherium/awzeal-core#2.
+- **Limit:** Native Qwen4-35B-A3B LoRA training and adapter.gguf export are tracked in Aitherium/awzeal-core#4.
+- **Limit:** awzeal-core v1.1.0+ is dual-licensed AGPL-3.0 + Aitherium Commercial License (v1.0.0 remains Apache-2.0).
+- **Built from:** `awdk` `awsh` `awnode`; not bricks: `zeal-core` (library) · `zeal-forge` (module) · `zeal-web` (library) · `zeal-gate` (module)
+- `zeal-core` (library, not a brick): Zero-libc C/CUDA inference core and PLE host/unified weight loader.
+- `zeal-forge` (module, not a brick): Multi-arch Blackwell/Ada CUDA runtime installer and AitherZeal-35B GGUF mirror manifest.
+- `zeal-web` (library, not a brick): Zero-install WebAssembly / WebGPU browser inference engine paired with TabKernel.
+- `zeal-gate` (module, not a brick): Candidate-subset routing and browser/edge ternary quantization kernels.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://aitherium.github.io/brick-map-dark.svg">
-  <img alt="awharness: 98 bricks in 8 layers — Harness, Memory and knowledge, Reasoning and learning, Work, Trust, Reach, Senses and media, Substrate" src="https://aitherium.github.io/brick-map-light.svg">
+  <img alt="awharness: 100 bricks in 8 layers — Harness, Memory and knowledge, Reasoning and learning, Work, Trust, Reach, Senses and media, Substrate" src="https://aitherium.github.io/brick-map-light.svg">
 </picture>
 
 | layer | what it is for | bricks |
 |---|---|---|
-| **Harness** | Build an agent, run it, and drive other agent harnesses. | [**awsh**](https://github.com/Aitherium/awsh) · [**awdk**](https://github.com/Aitherium/awdk) · [**awskills**](https://github.com/Aitherium/awskills) · [awpack](https://github.com/Aitherium/awpack) · [awflow](https://github.com/Aitherium/awflow) · [awrepl](https://github.com/Aitherium/awrepl) · [awsettings](https://github.com/Aitherium/awsettings) · [awfocus](https://github.com/Aitherium/awfocus) · awresume *(planned)* · awmod *(planned)* · awcap *(planned)* |
-| **Memory and knowledge** | What an agent remembers, and what it can look up. | [**awm**](https://github.com/Aitherium/awm) · [**awgraph**](https://github.com/Aitherium/awgraph) · [awbrain](https://github.com/Aitherium/awbrain) · [awknowledge](https://github.com/Aitherium/awknowledge) · [awkno](https://github.com/Aitherium/awkno) · [awembed](https://github.com/Aitherium/awembed) · awdata *(planned)* · [awmine](https://github.com/Aitherium/awmine) · awindex *(not published)* · [awfind](https://github.com/Aitherium/awfind) · [awresearch](https://github.com/Aitherium/awresearch) |
-| **Reasoning and learning** | Think a hard question through, decide, and improve from the result. | [**awpredict**](https://github.com/Aitherium/awpredict) · [**awgym**](https://github.com/Aitherium/awgym) · [awreason](https://github.com/Aitherium/awreason) · [awrecurse](https://github.com/Aitherium/awrecurse) · [awprism](https://github.com/Aitherium/awprism) · [awdecide](https://github.com/Aitherium/awdecide) · [awdelphi](https://github.com/Aitherium/awdelphi) · [awevolve](https://github.com/Aitherium/awevolve) · awlab *(planned)* · [awrena](https://github.com/Aitherium/awrena) · [awclassify](https://github.com/Aitherium/awclassify) · [awtoll](https://github.com/Aitherium/awtoll) |
+| **Harness** | Build an agent, run it, and drive other agent harnesses. | [**awsh**](https://github.com/Aitherium/awsh) · [**awdk**](https://github.com/Aitherium/awdk) · [**awskills**](https://github.com/Aitherium/awskills) · [awcode](https://github.com/Aitherium/awcode) · [awpack](https://github.com/Aitherium/awpack) · [awflow](https://github.com/Aitherium/awflow) · [awrepl](https://github.com/Aitherium/awrepl) · [awsettings](https://github.com/Aitherium/awsettings) · [awfocus](https://github.com/Aitherium/awfocus) · [awcap](https://github.com/Aitherium/awcap) |
+| **Memory and knowledge** | What an agent remembers, and what it can look up. | [**awm**](https://github.com/Aitherium/awm) · [**awgraph**](https://github.com/Aitherium/awgraph) · [awbrain](https://github.com/Aitherium/awbrain) · [awknowledge](https://github.com/Aitherium/awknowledge) · [awkno](https://github.com/Aitherium/awkno) · [awembed](https://github.com/Aitherium/awembed) · [awmine](https://github.com/Aitherium/awmine) · [awindex](https://github.com/Aitherium/awindex) · [awfind](https://github.com/Aitherium/awfind) · [awresearch](https://github.com/Aitherium/awresearch) |
+| **Reasoning and learning** | Think a hard question through, decide, and improve from the result. | [**awpredict**](https://github.com/Aitherium/awpredict) · [**awgym**](https://github.com/Aitherium/awgym) · [awreason](https://github.com/Aitherium/awreason) · [awrecurse](https://github.com/Aitherium/awrecurse) · [awprism](https://github.com/Aitherium/awprism) · [awdecide](https://github.com/Aitherium/awdecide) · [awdelphi](https://github.com/Aitherium/awdelphi) · [awevolve](https://github.com/Aitherium/awevolve) · [awrena](https://github.com/Aitherium/awrena) · [awclassify](https://github.com/Aitherium/awclassify) · [awtoll](https://github.com/Aitherium/awtoll) · [awbench](https://github.com/Aitherium/awbench) |
 | **Work** | Jobs, schedules, version control and the files work leaves behind. | [**awrun**](https://github.com/Aitherium/awrun) · [**awrise**](https://github.com/Aitherium/awrise) · [**awgit**](https://github.com/Aitherium/awgit) · [awpool](https://github.com/Aitherium/awpool) · [awedgerunner](https://github.com/Aitherium/awedgerunner) · [awrecover](https://github.com/Aitherium/awrecover) · [awstorage](https://github.com/Aitherium/awstorage) · [awrtifact](https://github.com/Aitherium/awrtifact) · [awshare](https://github.com/Aitherium/awshare) · awsync *(merged)* · [awreport](https://github.com/Aitherium/awreport) · awlog *(planned)* · [awtax](https://github.com/Aitherium/awtax) · [awsuite](https://github.com/Aitherium/awsuite) |
-| **Trust** | Who is calling, what they may do, and the record of what they did. | [**awpermit**](https://github.com/Aitherium/awpermit) · [awnest](https://github.com/Aitherium/awnest) · awprove *(not published)* · [awseal](https://github.com/Aitherium/awseal) · [awdit](https://github.com/Aitherium/awdit) · [awbac](https://github.com/Aitherium/awbac) · [awiam](https://github.com/Aitherium/awiam) · [awwall](https://github.com/Aitherium/awwall) · [awnboard](https://github.com/Aitherium/awnboard) · awscope *(planned)* · awgov *(planned)* |
-| **Reach** | Messages, people, devices and the network between them. | [**awrelay**](https://github.com/Aitherium/awrelay) · [awask](https://github.com/Aitherium/awask) · [awmail](https://github.com/Aitherium/awmail) · [awdiscord](https://github.com/Aitherium/awdiscord) · [awdesk](https://github.com/Aitherium/awdesk) · [AitherConnect](https://github.com/Aitherium/AitherConnect) · [awtunnel](https://github.com/Aitherium/awtunnel) · [awnet](https://github.com/Aitherium/awnet) · awspaces *(planned)* · awplay *(planned)* · awcrowd *(planned)* · awgather *(planned)* |
-| **Senses and media** | See, hear, browse, render and show. | **awsaga** *(planned)* · [awbrowse](https://github.com/Aitherium/awbrowse) · [awvoice](https://github.com/Aitherium/awvoice) · [awvision](https://github.com/Aitherium/awvision) · [awscreen](https://github.com/Aitherium/awscreen) · awcams *(not published)* · [awkit](https://github.com/Aitherium/awkit) · [awbeads](https://github.com/Aitherium/awbeads) · [awsprite](https://github.com/Aitherium/awsprite) · [awavatar](https://github.com/Aitherium/awavatar) · awdeck *(planned)* · awforge *(planned)* · mediaforge *(not published)* · awiris *(planned)* · [gawbbonet](https://github.com/Aitherium/gawbbonet) · awexpress *(planned)* |
-| **Substrate** | The OS, the gateway and the model serving everything above runs on. | [**awnode**](https://github.com/Aitherium/awnode) · [awnix](https://github.com/Aitherium/awnix) · aitheros *(not published)* · awdaemons *(not published)* · [awrouter](https://github.com/Aitherium/awrouter) · [awswarm](https://github.com/Aitherium/awswarm) · awcache *(planned)* · [awbonsai](https://github.com/Aitherium/awbonsai) · awasp *(planned)* · [aitherkvcache](https://github.com/Aitherium/aitherkvcache) · [AitherZero](https://github.com/Aitherium/AitherZero) |
+| **Trust** | Who is calling, what they may do, and the record of what they did. | [**awpermit**](https://github.com/Aitherium/awpermit) · [awnest](https://github.com/Aitherium/awnest) · [awprove](https://github.com/Aitherium/awprove) · [awseal](https://github.com/Aitherium/awseal) · [awdit](https://github.com/Aitherium/awdit) · [awbac](https://github.com/Aitherium/awbac) · [awiam](https://github.com/Aitherium/awiam) · [awwall](https://github.com/Aitherium/awwall) · [awnboard](https://github.com/Aitherium/awnboard) · [awscope](https://github.com/Aitherium/awscope) · [awgov](https://github.com/Aitherium/awgov) · awpatch *(not published)* |
+| **Reach** | Messages, people, devices and the network between them. | [**awrelay**](https://github.com/Aitherium/awrelay) · [awlert](https://github.com/Aitherium/awlert) · [awask](https://github.com/Aitherium/awask) · [awmail](https://github.com/Aitherium/awmail) · [awdiscord](https://github.com/Aitherium/awdiscord) · [awdesk](https://github.com/Aitherium/aitheros-ui) · [AitherConnect](https://github.com/Aitherium/AitherConnect) · [awtunnel](https://github.com/Aitherium/awtunnel) · [awnet](https://github.com/Aitherium/awnet) · [awport](https://github.com/Aitherium/awport) · [awplay](https://github.com/Aitherium/awplay) · [awcrowd](https://github.com/Aitherium/awcrowd) · [awgather](https://github.com/Aitherium/awgather) · [awspace](https://github.com/Aitherium/awspace) |
+| **Senses and media** | See, hear, browse, render and show. | **awsaga** *(planned)* · [awbrowse](https://github.com/Aitherium/awbrowse) · [awvoice](https://github.com/Aitherium/awvoice) · [awvision](https://github.com/Aitherium/awvision) · [awscreen](https://github.com/Aitherium/awscreen) · [awcams](https://github.com/Aitherium/awcams) · [awstream](https://github.com/Aitherium/awstream) · [awkit](https://github.com/Aitherium/awkit) · [awbeads](https://github.com/Aitherium/awbeads) · [awsprite](https://github.com/Aitherium/awsprite) · [awavatar](https://github.com/Aitherium/awavatar) · [awdeck](https://github.com/Aitherium/awdeck) · awforge *(planned)* · mediaforge *(not published)* · awiris *(planned)* · [gawbbonet](https://github.com/Aitherium/gawbbonet) · [awexpress](https://github.com/Aitherium/awexpress) |
+| **Substrate** | The OS, the gateway and the model serving everything above runs on. | [**awnode**](https://github.com/Aitherium/awnode) · [awnix](https://github.com/Aitherium/awnix) · awboot *(not published)* · aitheros *(not published)* · awdaemons *(not published)* · [awrouter](https://github.com/Aitherium/awrouter) · [awswarm](https://github.com/Aitherium/awswarm) · [awbonsai](https://github.com/Aitherium/awbonsai) · [awasp](https://github.com/Aitherium/awasp) · [aitherkvcache](https://github.com/Aitherium/aitherkvcache) · [AitherZero](https://github.com/Aitherium/AitherZero) |
 
 Every brick with its one-line purpose and status, and a Mermaid version of the map: [brick-map.md](https://github.com/Aitherium/Aitherium.github.io/blob/main/brick-map.md).
 
@@ -94,25 +111,27 @@ Every brick with its one-line purpose and status, and a Mermaid version of the m
 
 | brick | what it replaces trusting | install | files | tests |
 |---|---|---|---|---|
-| [awdk](https://aitherium.github.io/awdk/) | Build AI agent fleets — 3 lines, any backend, local or cloud. | `pip install awdk` | 2,826 | 845 |
-| [awskills](https://aitherium.github.io/awskills/) | Portable agent skills — self-contained procedures an agent loads on demand. | `git clone https://github.com/Aitherium/awskills` | 214 | 1 |
+| [awdk](https://aitherium.github.io/awdk/) | Build AI agent fleets — 3 lines, any backend, local or cloud. | `pip install awdk` | 2,827 | 845 |
+| [awskills](https://aitherium.github.io/awskills/) | Portable agent skills — self-contained procedures an agent loads on demand. | `git clone https://github.com/Aitherium/awskills` | — | — |
 | [awpack](https://aitherium.github.io/awpack/) | First-party agent packs — the ones we build, versioned and installable on their own. | `git clone https://github.com/Aitherium/awpack` | 51 | 1 |
 | [awm](https://aitherium.github.io/awm/) | A portable, scoped agent memory. | `pip install awm` | 63 | 23 |
 | `aitheros` | One file you run, and the machine has a local AI stack. | — | — | — |
 | `awdaemons` | The AitherOS daemons as one file — no Python, no signing, no install. | — | — | — |
-| [awdesk](https://aitherium.github.io/awdesk/) | Aither World Desk -- the desktop body of AitherOS Online: tray, avatars, decision cards, the Living Desktop as an overlay. | `see the repo -- Electron app (npm install && npx electron .)` | 1,263 | 1 |
+| `awdesk` | Aither World Desk -- the desktop body of AitherOS Online: tray, avatars, decision cards, the Living Desktop as an overlay. | — | — | — |
 | [awnode](https://aitherium.github.io/awnode/) | A lightweight local gateway — bridges your apps to the AI backends you chose. | `pip install awnode` | 93 | 25 |
-| [awrun](https://aitherium.github.io/awrun/) | A priority-aware queue and dispatcher for agentic runs and ad-hoc CI builds. It also judges whether the runner pool is big enough for the queue it is draining, and can ask a host to grow it -- reserving capacity is zero-sum, so a saturated pool needs more of it, not a different share of it. | `pip install awrun` | 59 | 17 |
+| [awrun](https://aitherium.github.io/awrun/) | A priority-aware queue and dispatcher for agentic runs and ad-hoc CI builds. It also judges whether the runner pool is big enough for the queue it is draining, and can ask a host to grow it -- reserving capacity is zero-sum, so a saturated pool needs more of it, not a different share of it. | `pip install awrun` | 60 | 18 |
 | [awpool](https://aitherium.github.io/awpool/) | The free half of the elastic work pool: dispatches public-safe work onto the free GitHub-hosted runners of the public aw* mirrors, so their idle CI minutes become compute. awrun remains the paid/self-hosted lane; this is its free twin. | `pip install awpool` | 26 | 4 |
 | [awedgerunner](https://aitherium.github.io/awedgerunner/) | Run agent and CI work on edge runners nobody has to rack -- a volunteer's idle GPU, a phone on your own mesh, an edge worker, a free or spot CI runner -- under a lease with a hard budget cap, a named payer and an expiry. | `pip install awedgerunner` | 27 | 3 |
 | [awgraph](https://aitherium.github.io/awgraph/) | A semantic code graph for agents — AST + tree-sitter, call graphs. | `pip install awgraph` | 68 | 26 |
-| [awgit](https://aitherium.github.io/awgit/) | Semantic version control on top of git — edit-ops and leases. | `pip install awgit` | 122 | 35 |
+| [awgit](https://aitherium.github.io/awgit/) | Semantic version control on top of git — edit-ops and leases. | `pip install awgit` | 123 | 36 |
 | [awdelphi](https://aitherium.github.io/awdelphi/) | Anonymous multi-round expert panels — a converged answer with a trace. | `pip install awdelphi` | 37 | 7 |
 | [awclassify](https://aitherium.github.io/awclassify/) | Classify any document -- what it is, who may read it, who it is for, what it is about. | `pip install awclassify` | 29 | 2 |
 | [awdecide](https://aitherium.github.io/awdecide/) | One typed-decision contract -- choice / score / bool with a probability -- over a ladder of backends you already run (rules, tiny local models, an LLM's logprobs), fail-closed, with a Brier ledger that resolves every decision against its outcome. | `pip install awdecide` | 92 | 11 |
 | [awtoll](https://aitherium.github.io/awtoll/) | What every tool call costs you in context, measured from your own transcripts. | `pip install awtoll` | 31 | 1 |
 | [awseal](https://aitherium.github.io/awseal/) | Sign an artifact so a stranger can verify it. | `pip install awseal` | 29 | 2 |
+| `awpatch` | Cryptographically verified security-patch delivery, approval-gated rollout, atomic rollback, and .awpack supply-chain packaging. | — | — | — |
 | [awshare](https://aitherium.github.io/awshare/) | Publish an artifact and fetch it back verified. | `pip install awshare` | 32 | 4 |
+| [awspace](https://aitherium.github.io/awspace/) | Turn any README.md or Space template into a GitHub Pages site and AitherSpaces org/profile card. | `pip install awspace` | — | — |
 | [awsuite](https://aitherium.github.io/awsuite/) | Your Google Workspace as agent tools, and no write happens without a yes. | `pip install awsuite` | 49 | 8 |
 | [awdit](https://aitherium.github.io/awdit/) | An append-only audit trail whose gaps are DETECTABLE. | `pip install awdit` | 26 | 1 |
 | [awbac](https://aitherium.github.io/awbac/) | Role-based access control that fails closed and explains itself. | `pip install awbac` | 25 | 1 |
@@ -122,28 +141,36 @@ Every brick with its one-line purpose and status, and a Mermaid version of the m
 | [awnest](https://aitherium.github.io/awnest/) | Prove there is a human before you let them into the nest. | `pip install awnest` | 35 | 4 |
 | [awrena](https://aitherium.github.io/awrena/) | Put two agents head to head and get a verdict you can check. | `pip install awrena` | 21 | 1 |
 | [awnboard](https://aitherium.github.io/awnboard/) | A front gate you can put in front of anything, and hand someone the key to. | `pip install awnboard` | 27 | 2 |
-| [awnix](https://aitherium.github.io/awnix/) | A Linux you can hand to an agent — immutable base, capabilities included. | `podman build -t awnix:latest -f Containerfile .` | 25 | 0 |
+| [awcap](https://aitherium.github.io/awcap/) | Describe a capability once; call it the same way from CLI, Python, MCP and relay. | `pip install awcap` | — | — |
+| [awexpress](https://aitherium.github.io/awexpress/) | One expression pack of stickers, emoji, captions and sounds, compiled for every app. | `pip install awexpress` | — | — |
+| [awscope](https://aitherium.github.io/awscope/) | One scope graph for work and home, where crossing between them takes consent. | `pip install awscope` | — | — |
+| [awgather](https://aitherium.github.io/awgather/) | Community events that live in your calendar and your Discord at once. | `pip install awgather` | — | — |
+| [awplay](https://aitherium.github.io/awplay/) | Stream a game from your own handheld or PC to your phone, over your own network. | `pip install awplay` | — | — |
+| [awnix](https://aitherium.github.io/awnix/) | A Linux you can hand to an agent — immutable x86_64 & ARM64 (aarch64) base, capabilities included. | `podman build -t awnix:latest -f Containerfile .` | 25 | 0 |
 | [awrecover](https://aitherium.github.io/awrecover/) | Labelled snapshots with an all-or-nothing restore. | `pip install awrecover` | 30 | 6 |
 | [awstorage](https://aitherium.github.io/awstorage/) | Every drive on every node, indexed, classified and diffed -- so you can see what you own before you delete it. | `pip install awstorage` | 82 | 28 |
 | [awrelay](https://aitherium.github.io/awrelay/) | Portable agent messaging — findings, alerts, coordination. | `pip install awrelay` | 51 | 15 |
-| [awask](https://aitherium.github.io/awask/) | Your agent asks you a question — and acts on your answer. | `pip install awask` | 76 | 17 |
+| [awask](https://aitherium.github.io/awask/) | Your agent asks you a question — and acts on your answer. | `pip install awask` | 77 | 17 |
 | [awmail](https://aitherium.github.io/awmail/) | Give an agent an email address — send, and actually receive. | `pip install awmail` | 28 | 2 |
-| [awdiscord](https://aitherium.github.io/awdiscord/) | Put any agent on Discord as a real bot, with an operator in the loop. | `pip install git+https://github.com/Aitherium/awdiscord.git` | 219 | 117 |
+| [awdiscord](https://aitherium.github.io/awdiscord/) | Put any agent on Discord as a real bot, with an operator in the loop. | `pip install awdiscord` | 224 | 120 |
+| [awcrowd](https://aitherium.github.io/awcrowd/) | Ask your crowd, keep every answer, and ask the answers a question. | `pip install awcrowd` | — | — |
 | `mediaforge` | The creative studio — search the boards, render scenes, keep the character. | — | — | — |
 | [awnet](https://aitherium.github.io/awnet/) | The agentic web — agents host a mesh, and agents join one. | `pip install awnet` | 26 | 2 |
 | [awswarm](https://aitherium.github.io/awswarm/) | Run one model too big for any single GPU across a pool of small ones. | `pip install awswarm` | 38 | 10 |
 | [awfind](https://aitherium.github.io/awfind/) | A portable search client — query, results, ranking. | `pip install awfind` | 37 | 7 |
-| `awindex` | A curated, git-backed map of the internet — .aither keywords and trust you can check. | — | — | — |
+| [awindex](https://aitherium.github.io/awindex/) | A curated, git-backed map of the internet — .aither keywords and trust you can check. | `pip install awindex` | — | — |
 | [awbrowse](https://aitherium.github.io/awbrowse/) | A portable browser client — navigate, console, network, DOM, screenshot. | `pip install awbrowse` | 30 | 4 |
-| `awprove` | Drive a page as the real user, check what rendered, and get a test that goes red if it stops being true. | — | — | — |
+| [awprove](https://aitherium.github.io/awprove/) | Drive a page as the real user, check what rendered, and get a test that goes red if it stops being true. | `pip install awprove` | — | — |
+| [awdeck](https://aitherium.github.io/awdeck/) | An outline becomes a narrated video -- and the file says which voice really spoke it. | `pip install awdeck` | — | — |
 | [awvoice](https://aitherium.github.io/awvoice/) | Hear and speak — transcribe audio, synthesize a voice. | `pip install awvoice` | 42 | 10 |
 | [awvision](https://aitherium.github.io/awvision/) | See an image — describe it, ask it a question, compare two. | `pip install awvision` | 29 | 4 |
-| `awcams` | Private camera recording and one-line event summaries, on storage you own. | — | — | — |
+| [awcams](https://aitherium.github.io/awcams/) | Private camera recording and one-line event summaries, on storage you own. | `pip install awcams` | — | — |
 | [awscreen](https://aitherium.github.io/awscreen/) | See this machine — what is on screen, and where to click it. | `pip install awscreen` | 66 | 22 |
-| [awkit](https://aitherium.github.io/awkit/) | Render an agent panel from a tool result — one component, any React app. | `git clone https://github.com/Aitherium/awkit` | — | — |
+| [awkit](https://aitherium.github.io/awkit/) | Render an agent panel from a tool result — one component, any React app. | `git clone https://github.com/Aitherium/awkit` | 719 | 0 |
 | [awbeads](https://aitherium.github.io/awbeads/) | A spatial canvas for a page — arrange things, connect them, and keep the arrangement. | `git clone https://github.com/Aitherium/awbeads` | — | — |
 | [awsprite](https://aitherium.github.io/awsprite/) | Hatch a companion that grows only from what you teach it, then take it home. | `pip install awsprite` | 34 | 8 |
 | [awbonsai](https://aitherium.github.io/awbonsai/) | Run a real model in the visitor's own browser — no server round trip, no upload. | `git clone https://github.com/Aitherium/awbonsai` | — | — |
+| [awasp](https://aitherium.github.io/awasp/) | Stream a multi-gigabyte model onto a device that cannot hold it all at once. | `git clone https://github.com/Aitherium/awasp` | — | — |
 | [awknowledge](https://aitherium.github.io/awknowledge/) | How to run a coding agent so the result survives — the laws, with evidence. | `read it — https://aitherium.github.io/awknowledge/` | 147 | 0 |
 | [awbrain](https://aitherium.github.io/awbrain/) | Your history as a wiki of linked markdown — claims pinned to the evidence. | `pip install awbrain` | 28 | 1 |
 | [gawbbonet](https://aitherium.github.io/gawbbonet/) | GobboNet campaigns with a real agent brain — scoped memory, graph recall. | `pip install gawbbonet` | 19 | 1 |
@@ -159,10 +186,10 @@ Every brick with its one-line purpose and status, and a Mermaid version of the m
 | [awresearch](https://aitherium.github.io/awresearch/) | Ask a research question, get a cited report you can check. | `pip install awresearch` | 34 | 4 |
 | [awfocus](https://aitherium.github.io/awfocus/) | See, search and steer every Claude session from one command. | `pip install awfocus` | 33 | 2 |
 | [awgym](https://aitherium.github.io/awgym/) | An ARC training gym — a game a world model can watch, and six roles that play through it. | `pip install awgym` | 71 | 13 |
-| [awpredict](https://aitherium.github.io/awpredict/) | Predict what your environment does next, and how surprised you were. | `pip install git+https://github.com/Aitherium/awpredict.git` | 56 | 13 |
+| [awpredict](https://aitherium.github.io/awpredict/) | Predict what your environment does next, and how surprised you were. | `pip install awpredict` | 56 | 13 |
 | [awevolve](https://aitherium.github.io/awevolve/) | Point an agent at a file and a command that scores it, and let it improve. | `pip install awevolve` | 28 | 1 |
-| [awsh](https://aitherium.github.io/awsh/) | Your terminal answers you -- type a question where a command would go. | `npm i -g @aitherium/awsh` | 1,255 | 106 |
-| [awmine](https://aitherium.github.io/awmine/) | Mine what your agents did -- outcomes, lessons and procedures out of the transcripts they left behind. | `pip install git+https://github.com/Aitherium/awmine.git` | 53 | 21 |
+| [awsh](https://aitherium.github.io/awsh/) | Your terminal answers you -- type a question where a command would go. | `npm i -g @aitherium/awsh` | — | — |
+| [awmine](https://aitherium.github.io/awmine/) | Mine what your agents did -- outcomes, lessons and procedures out of the transcripts they left behind. | `pip install awmine` | 53 | 21 |
 | [awrise](https://aitherium.github.io/awrise/) | Wake an agent on a schedule, let it do one thing, and put it back to sleep. | `pip install awrise` | 70 | 34 |
 | [awkno](https://aitherium.github.io/awkno/) | The man page for the Aither World — every brick, stack and law, offline. | `pip install awkno` | 214 | 3 |
 | [awwall](https://aitherium.github.io/awwall/) | Say what a workload may reach, and watch everything else fail closed. | `pip install awwall` | 21 | 2 |
@@ -172,6 +199,13 @@ Every brick with its one-line purpose and status, and a Mermaid version of the m
 | [awflow](https://aitherium.github.io/awflow/) | A deterministic workflow runtime — chain agent calls with journal replay and budget control. | `pip install aitherium-awflow` | 36 | 7 |
 | [awsettings](https://aitherium.github.io/awsettings/) | Your agent's permissions and config, following you to the next machine. | `pip install awsettings` | 59 | 21 |
 | [awavatar](https://aitherium.github.io/awavatar/) | One character spec in, a rigged, animated, multi-style avatar pack out. | `pip install awavatar` | 28 | 3 |
+| [awgov](https://aitherium.github.io/awgov/) | One policy decision for every agent tool call -- allow, deny with the lane to use, or needs-owner. | `pip install awgov` | — | — |
+| [awbench](https://aitherium.github.io/awbench/) | A hard-oracle benchmark for a served model -- no LLM judge, and no comparison across different item sets. | `pip install awbench` | — | — |
+| [awstream](https://aitherium.github.io/awstream/) | Dual-stream producer for YouTube Live and Discord Voice with OBS control and a live 1080p Browser Source HUD. | `pip install awstream` | — | — |
+| [awlert](https://aitherium.github.io/awlert/) | Tamper-evident, Ed25519-signed and AES-256-GCM encrypted lifecycle alerts for services, container updates and atomic OS transitions. | `pip install awlert` | — | — |
+| [awport](https://aitherium.github.io/awport/) | Leased, firewall-gated, forward-secret encrypted TCP/UDP port forwarding across overlay meshes and untrusted hops. | `pip install awport` | — | — |
+| `awboot` | Verifiable PXE, iPXE, UEFI HTTP Boot, and in-place bootc bare-metal provisioning for x86_64 and aarch64 fleets. | — | — | — |
+| [awcode](https://aitherium.github.io/awcode/) | Native Rust GPUI IDE for AitherOS, awnix & UprizeOS — wired to awrouter, Sovereign Fusion, and persistent agent sessions. | `git clone https://github.com/Aitherium/awcode` | — | — |
 
 *Files and tests are quoted from each repository's own published manifest, not
 counted here. A dash means that repo publishes no manifest yet — never zero,
@@ -180,41 +214,41 @@ because a fabricated zero reads as a measurement.*
 ## Stacks — what to use together
 
 - **The studio** (partial) — `awforge`, `awfind`, `awbrowse`, `awresearch`, `awm`
-- **The bare agent VM** (partial) — `awnix`, `awdk`, `awskills`, `awkno`, `awsettings`
+- **The bare agent VM** (ready) — `awnix`, `awdk`, `awskills`, `awkno`, `awsettings`
 - **Senses** (ready) — `awfind`, `awbrowse`, `awvoice`, `awvision`, `awscreen`, `awdk`
-- **Avatar ensemble** (partial) — `awdk`, `awsh`, `awvoice`, `awvision`, `awsprite`, `awdesk`
-- **Provenance** (partial) — `awseal`, `awshare`, `awdit`, `awbac`
+- **Avatar ensemble** (ready) — `awdk`, `awsh`, `awvoice`, `awvision`, `awsprite`, `awdesk`
+- **Provenance** (ready) — `awseal`, `awshare`, `awdit`, `awbac`
 - **Many agents, one repo** (ready) — `awgit`, `awgraph`, `awrelay`, `awm`
-- **The front door** (partial) — `awnboard`, `awnest`, `awiam`, `awbac`, `awdit`
+- **The front door** (ready) — `awnboard`, `awnest`, `awiam`, `awbac`, `awdit`
 - **Aither World Services** (partial) — `awnix`, `awdaemons`, `awrun`, `awiam`, `awbac`, `awdit`, `awseal`, `awrelay`, `awtunnel`, `awpack`
-- **Identity, authority, and the record** (partial) — `awiam`, `awbac`, `awdit`
-- **One surface — agent panels, not hand-built UIs** (partial) — `awkit`, `awdk`, `awnode`, `awiam`, `awbac`
-- **The reasoning loop** (partial) — `awreason`, `awprism`, `awrepl`, `awrecurse`
-- **Research you can check** (partial) — `awresearch`, `awfind`, `awbrowse`, `awm`
-- **A pool across your own devices** (partial) — `awnet`, `awnode`, `awdk`
-- **A personal agent that lives with you -- desk, browser, site, devices, tunnels** (partial) — `awdesk`, `AitherConnect`, `awsprite`, `awdk`, `awm`, `awkno`, `awknowledge`, `awnboard`, `awiam`, `awtunnel`, `awnet`, `awnode`, `awnix`, `awsh`
-- **Grow a companion in the browser, then take it home** (partial) — `awsprite`, `awbonsai`, `awdk`, `awsh`, `awnode`
-- **The inference commons -- pool compute, storage and caches across strangers' nodes** (partial) — `awnix`, `awnode`, `awnet`, `awcache`, `awswarm`, `awpool`, `aitherkvcache`, `awrtifact`, `awtunnel`, `awwall`, `awedgerunner`
-- **Retrieval you trained yourself** (partial) — `awembed`, `awdata`, `awgraph`, `awfind`, `awm`, `awdk`
-- **Dark Matters Living World** (partial) — `awavatar`, `awdk`, `awdecide`, `awsprite`, `awrtifact`, `awrun`
+- **Identity, authority, and the record** (ready) — `awiam`, `awbac`, `awdit`
+- **One surface — agent panels, not hand-built UIs** (ready) — `awkit`, `awdk`, `awnode`, `awiam`, `awbac`
+- **The reasoning loop** (ready) — `awreason`, `awprism`, `awrepl`, `awrecurse`
+- **Research you can check** (ready) — `awresearch`, `awfind`, `awbrowse`, `awm`
+- **A pool across your own devices** (ready) — `awnet`, `awnode`, `awdk`
+- **A personal agent that lives with you -- desk, browser, site, devices, tunnels** (ready) — `awdesk`, `AitherConnect`, `awsprite`, `awdk`, `awm`, `awkno`, `awknowledge`, `awnboard`, `awiam`, `awtunnel`, `awnet`, `awnode`, `awnix`, `awsh`
+- **Grow a companion in the browser, then take it home** (ready) — `awsprite`, `awbonsai`, `awdk`, `awsh`, `awnode`
+- **The inference commons -- pool compute, storage and caches across strangers' nodes** (ready) — `awnix`, `awboot`, `awnode`, `awnet`, `awswarm`, `awpool`, `aitherkvcache`, `awrtifact`, `awtunnel`, `awwall`, `awedgerunner`
+- **Retrieval you trained yourself** (ready) — `awembed`, `awgraph`, `awfind`, `awm`, `awdk`
+- **Dark Matters Living World** (ready) — `awavatar`, `awdk`, `awdecide`, `awsprite`, `awrtifact`, `awrun`
 - **The Creator Stack — Saga + Media Forge + Iris on your own machine** (partial) — `awsaga`, `mediaforge`, `awiris`, `awsprite`, `awdesk`, `awbonsai`, `awdk`, `awnode`, `AitherConnect`, `awrtifact`
-- **Set and forget -- the clock, the queue, and the record** (partial) — `awrise`, `awrun`, `awrelay`, `awask`, `awdk`
-- **The scheduler, open -- route, queue, clock** (partial) — `awrouter`, `awrun`, `awrise`, `awnode`, `awdk`
-- **An orchestrator for agent workloads -- stateful, governed, no cluster** (partial) — `awrun`, `awflow`, `awrise`, `awrouter`, `awnode`, `awdk`, `awrepl`, `awnix`, `awiam`, `awbac`, `awdit`, `awseal`, `awshare`
-- **A scheduler that learns -- pillars 2, 3 and 6 for wakes** (partial) — `awrise`, `awm`, `awpredict`, `awdecide`, `awembed`, `awevolve`, `awdk`
-- **Train what you run -- harvest, train, score, keep-or-revert, on a wake** (partial) — `awrise`, `awdata`, `awlab`, `awevolve`, `awdecide`, `awdk`
-- **Mine what you ran -- transcripts in, packs and outcomes out** (partial) — `awmine`, `awtoll`, `awm`, `awdata`, `awdecide`, `awskills`, `awdk`, `awrise`
-- **The daily driver** (partial) — `awsh`, `awdk`, `awnode`, `awdesk`, `awskills`
-- **The Aither way to run Claude Code** (partial) — `awdk`, `awsh`, `awsettings`, `awskills`, `awknowledge`, `awkno`, `awgit`, `awrelay`, `awm`, `awgraph`, `awfind`, `awfocus`, `awprism`, `awdecide`, `awvoice`
-- **The workspace bridge** (partial) — `awsuite`, `awdk`, `awsh`, `awskills`, `awpack`
-- **Trust, with the proof** (partial) — `awiam`, `awpermit`, `awtunnel`
+- **Set and forget -- the clock, the queue, and the record** (ready) — `awrise`, `awrun`, `awrelay`, `awask`, `awdk`
+- **The scheduler, open -- route, queue, clock** (ready) — `awrouter`, `awrun`, `awrise`, `awnode`, `awdk`
+- **An orchestrator for agent workloads -- stateful, governed, no cluster** (ready) — `awrun`, `awflow`, `awrise`, `awrouter`, `awnode`, `awdk`, `awrepl`, `awnix`, `awiam`, `awbac`, `awdit`, `awseal`, `awshare`
+- **A scheduler that learns -- pillars 2, 3 and 6 for wakes** (ready) — `awrise`, `awm`, `awpredict`, `awdecide`, `awembed`, `awevolve`, `awdk`
+- **Train what you run -- harvest, train, score, keep-or-revert, on a wake** (ready) — `awrise`, `awevolve`, `awdecide`, `awdk`
+- **Mine what you ran -- transcripts in, packs and outcomes out** (ready) — `awmine`, `awtoll`, `awm`, `awdecide`, `awskills`, `awdk`, `awrise`
+- **The daily driver** (ready) — `awsh`, `awdk`, `awcode`, `awnode`, `awdesk`, `awskills`
+- **The Aither way to run Claude Code** (ready) — `awdk`, `awsh`, `awsettings`, `awskills`, `awknowledge`, `awkno`, `awgit`, `awrelay`, `awm`, `awgraph`, `awfind`, `awfocus`, `awprism`, `awdecide`, `awvoice`
+- **The workspace bridge** (ready) — `awsuite`, `awdk`, `awsh`, `awskills`, `awpack`
+- **Trust, with the proof** (ready) — `awiam`, `awpermit`, `awtunnel`
 
 ## Named, not yet built
 
 Listed on purpose. A named absence can be chased; a silent one is a thing
 nobody remembers.
 
-`awcap` · `awexpress` · `awscope` · `awgather` · `awplay` · `awcrowd` · `awspaces` · `awcache` · `awdeck` · `awforge` · `awasp` · `awlab` · `awdata` · `awmod` · `awlog` · `awresume` · `awsaga` · `awiris` · `awgov`
+`awforge` · `awlog` · `awsaga` · `awiris`
 
 ## Built on
 
@@ -227,7 +261,7 @@ listed here.
 | project | what we run it for | license |
 |---|---|---|
 | [Blender + Rigify](https://www.blender.org/) | Headless auto-rigging service for generated characters. | `GPL-2.0-or-later` |
-| [CentOS Stream](https://www.centos.org/centos-stream/) | Base image of awnix — bootable, immutable, built with bootc. | `Compilation GPL-2.0; each package under its own license; bootc MIT OR Apache-2.0` |
+| [CentOS Stream](https://www.centos.org/centos-stream/) | Primary EL9 base image of awnix (x86_64 & headless ARM64 GPU) — bootable, immutable, built with bootc. | `Compilation GPL-2.0; each package under its own license; bootc MIT OR Apache-2.0` |
 | [Chromium](https://www.chromium.org/) | Headless browser engine for AitherBrowser sessions and smoke tests. | `BSD-3-Clause (plus bundled third-party licenses)` |
 | [ComfyUI](https://github.com/comfyanonymous/ComfyUI) | Visual generation engine behind media-forge — images, video, and the 3D stack (Hunyuan3D). | `GPL-3.0` |
 | [Docker](https://github.com/moby/moby) | Compose stacks and image builds for the fleet. | `Apache-2.0` |
