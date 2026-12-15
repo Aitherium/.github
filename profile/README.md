@@ -5,8 +5,8 @@ works in, and the tools it works with.
 
 Every brick below **installs on its own, runs offline, and needs no account.**
 
-![bricks](https://img.shields.io/badge/bricks-73-4c6ef5)
-![publishing metrics](https://img.shields.io/badge/publishing%20live%20metrics-71%2F73-4c6ef5)
+![bricks](https://img.shields.io/badge/bricks-75-4c6ef5)
+![publishing metrics](https://img.shields.io/badge/publishing%20live%20metrics-71%2F75-4c6ef5)
 ![planned](https://img.shields.io/badge/named%20%26%20not%20yet%20built-4-8a8a99)
 
 ➤ **[Browse the whole ecosystem](https://aitherium.github.io/)** — live, from each repo's own manifest.
@@ -131,7 +131,7 @@ Every brick with its one-line purpose and status, and a Mermaid version of the m
 | [awseal](https://aitherium.github.io/awseal/) | Sign an artifact so a stranger can verify it. | `pip install awseal` | 29 | 2 |
 | `awpatch` | Cryptographically verified security-patch delivery, approval-gated rollout, atomic rollback, and .awpack supply-chain packaging. | — | — | — |
 | [awshare](https://aitherium.github.io/awshare/) | Publish an artifact and fetch it back verified. | `pip install awshare` | 32 | 4 |
-| `awspace` | Turn any README.md or Space template into a GitHub Pages site and AitherSpaces org/profile card. | — | — | — |
+| [awspace](https://aitherium.github.io/awspace/) | Turn any README.md or Space template into a GitHub Pages site and AitherSpaces org/profile card. | `pip install awspace` | — | — |
 | [awsuite](https://aitherium.github.io/awsuite/) | Your Google Workspace as agent tools, and no write happens without a yes. | `pip install awsuite` | 49 | 8 |
 | [awdit](https://aitherium.github.io/awdit/) | An append-only audit trail whose gaps are DETECTABLE. | `pip install awdit` | 26 | 1 |
 | [awbac](https://aitherium.github.io/awbac/) | Role-based access control that fails closed and explains itself. | `pip install awbac` | 25 | 1 |
@@ -170,7 +170,7 @@ Every brick with its one-line purpose and status, and a Mermaid version of the m
 | [awbeads](https://aitherium.github.io/awbeads/) | A spatial canvas for a page — arrange things, connect them, and keep the arrangement. | `git clone https://github.com/Aitherium/awbeads` | — | — |
 | [awsprite](https://aitherium.github.io/awsprite/) | Hatch a companion that grows only from what you teach it, then take it home. | `pip install awsprite` | 34 | 8 |
 | [awbonsai](https://aitherium.github.io/awbonsai/) | Run a real model in the visitor's own browser — no server round trip, no upload. | `git clone https://github.com/Aitherium/awbonsai` | — | — |
-| `awasp` | Stream a multi-gigabyte model onto a device that cannot hold it all at once. | — | — | — |
+| [awasp](https://aitherium.github.io/awasp/) | Stream a multi-gigabyte model onto a device that cannot hold it all at once. | `git clone https://github.com/Aitherium/awasp` | — | — |
 | [awknowledge](https://aitherium.github.io/awknowledge/) | How to run a coding agent so the result survives — the laws, with evidence. | `read it — https://aitherium.github.io/awknowledge/` | 147 | 0 |
 | [awbrain](https://aitherium.github.io/awbrain/) | Your history as a wiki of linked markdown — claims pinned to the evidence. | `pip install awbrain` | 28 | 1 |
 | [gawbbonet](https://aitherium.github.io/gawbbonet/) | GobboNet campaigns with a real agent brain — scoped memory, graph recall. | `pip install gawbbonet` | 19 | 1 |
