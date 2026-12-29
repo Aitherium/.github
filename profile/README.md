@@ -6,7 +6,7 @@ works in, and the tools it works with.
 Every brick below **installs on its own, runs offline, and needs no account.**
 
 ![bricks](https://img.shields.io/badge/bricks-93-4c6ef5)
-![publishing metrics](https://img.shields.io/badge/publishing%20live%20metrics-81%2F93-4c6ef5)
+![publishing metrics](https://img.shields.io/badge/publishing%20live%20metrics-93%2F93-4c6ef5)
 ![planned](https://img.shields.io/badge/named%20%26%20not%20yet%20built-4-8a8a99)
 
 ➤ **[Browse the whole ecosystem](https://aitherium.github.io/)** — live, from each repo's own manifest.
