@@ -6,7 +6,7 @@ works in, and the tools it works with.
 Every brick below **installs on its own, runs offline, and needs no account.**
 
 ![bricks](https://img.shields.io/badge/bricks-98-4c6ef5)
-![publishing metrics](https://img.shields.io/badge/publishing%20live%20metrics-98%2F98-4c6ef5)
+![publishing metrics](https://img.shields.io/badge/publishing%20live%20metrics-96%2F98-4c6ef5)
 ![planned](https://img.shields.io/badge/named%20%26%20not%20yet%20built-4-8a8a99)
 
 ➤ **[Browse the whole ecosystem](https://aitherium.github.io/)** — live, from each repo's own manifest.
@@ -17,8 +17,8 @@ Every brick below **installs on its own, runs offline, and needs no account.**
 
 **`awharness`** — the super agent harness. One name for the kit, the shell and the bricks an agent works with, taken together. It is a harness that sits above other harnesses: the shell drives Google Antigravity, Claude Code, Codex and the rest as real products, and the bricks give every one of them the same memory, jobs, leases, permits and tools.
 
-- **Today:** Turnkey one-line installers (`curl -fsSL https://aitherium.com/install.sh | sh` on macOS/Linux, `irm https://aitherium.com/install.ps1 | iex` on Windows, or zero-Python `uv` via `awdk/install/install.{sh,ps1}`) install `awdk`, wire the wizard, and `adk harness up` brings up the local harness daemons (`hookd`, `awsh`, `aw-hub`), checks installed bricks (`adk harness parts`), and auto-wires detected coding agents (`adk antigravity setup`, `adk claude setup`). Individual optional bricks also install standalone (`pip install awdk`, `npm i -g @aitherium/awsh`), and the standalone `awharness` umbrella CLI repo is live (`pip install git+https://github.com/Aitherium/awharness.git`, PyPI publish pending next rate-limit window).
-- **Planned, not built:** Publish the `awharness` umbrella package to PyPI so every composed brick installs together under one `pip install awharness` command.
+- **Today:** Turnkey one-line installers (`curl -fsSL https://aitherium.com/install.sh | sh` on macOS/Linux, `irm https://aitherium.com/install.ps1 | iex` on Windows, or zero-Python `uv` via `awdk/install/install.{sh,ps1}`) install `awdk`, wire the wizard, and `adk harness up` brings up the local harness daemons (`hookd`, `awsh`, `aw-hub`), checks installed bricks (`adk harness parts`), and auto-wires detected coding agents (`adk antigravity setup`, `adk claude setup`). Individual optional bricks also install standalone (`pip install awdk`, `npm i -g @aitherium/awsh`), and the standalone `awharness` umbrella CLI ships on PyPI (`pip install awharness`).
+- **Planned, not built:** Unify all composed bricks and optional extras behind one cross-platform installer profile and version lockfile under `awharness`.
 - **Composed (15, bold below):** `awdk` `awsh` `awskills` `awm` `awgraph` `awrun` `awrise` `awgit` `awpermit` `awrelay` `awnode` `awneuron` `awrepl` `awrecurse` `awpatch`
 
 It is one of a family:
@@ -43,8 +43,8 @@ It is one of a family:
 
 **`awengine`** — The pieces that run a world: a story takes a turn a checker can refuse, a simulation advances by a tick, and the platform's own senses are rolled forward as a dream. The harness runs the agents that live in these worlds; the model is what predicts them.
 
-- **Today:** One brick, `awsaga`, is registered and not yet installable, and the standalone Apache-2.0 `awengine` facade package (tick-based simulation, continuity checking, and latent imagination CLI) is live on GitHub (`pip install git+https://github.com/Aitherium/awengine.git`, PyPI publish pending next rate-limit window). The rest are fleet services, not packages: AitherSaga keeps story projects and turns, Prometheus is the tick-based world simulation (not the metrics product, which is a different service), AitherCNS fuses the platform's senses into one state and rolls it forward, and Prospector is a failure-forecast head inside AitherCNS. AitherCNS and Prospector are off unless switched on.
-- **Planned, not built:** Publish `awengine` to PyPI and connect world packs directly to the shared simulation and imagination facade behind one command.
+- **Today:** One brick, `awsaga`, is registered and not yet installable, and the standalone Apache-2.0 `awengine` facade package (tick-based simulation, continuity checking, and latent imagination CLI) ships on PyPI (`pip install awengine`). The rest are fleet services, not packages: AitherSaga keeps story projects and turns, Prometheus is the tick-based world simulation (not the metrics product, which is a different service), AitherCNS fuses the platform's senses into one state and rolls it forward, and Prospector is a failure-forecast head inside AitherCNS. AitherCNS and Prospector are off unless switched on.
+- **Planned, not built:** Connect world packs directly to the shared `awengine` simulation and imagination facade behind one command.
 - **Start here:** `saga_continuity_check`
 - `AitherSaga` (service, not a brick): Story projects, characters, places and turns, with a continuity check.
 - `Prometheus` (service, not a brick): The world simulation — lives, factions, economy and weather, advanced tick by tick.
@@ -113,7 +113,7 @@ Every brick with its one-line purpose and status, and a Mermaid version of the m
 |---|---|---|---|---|
 | [awdk](https://aitherium.github.io/awdk/) | Build AI agent fleets — 3 lines, any backend, local or cloud. | `pip install awdk` | 2,827 | 845 |
 | [awskills](https://aitherium.github.io/awskills/) | Portable agent skills — self-contained procedures an agent loads on demand. | `git clone https://github.com/Aitherium/awskills` | 215 | 1 |
-| [awpack](https://aitherium.github.io/awpack/) | First-party agent packs — the ones we build, versioned and installable on their own. | `git clone https://github.com/Aitherium/awpack` | 225 | 28 |
+| [awpack](https://aitherium.github.io/awpack/) | First-party agent packs — the ones we build, versioned and installable on their own. | `git clone https://github.com/Aitherium/awpack` | 51 | 1 |
 | [awm](https://aitherium.github.io/awm/) | A portable, scoped agent memory. | `pip install awm` | 63 | 23 |
 | `aitheros` | One file you run, and the machine has a local AI stack. | — | — | — |
 | `awdaemons` | The AitherOS daemons as one file — no Python, no signing, no install. | — | — | — |
@@ -171,9 +171,9 @@ Every brick with its one-line purpose and status, and a Mermaid version of the m
 | [awxr](https://aitherium.github.io/awxr/) | Spatial AR glasses computer-use engine — OLED-black see-through display mode, native Wayland pointer, $1 Air-Runes, 4-bank Stratagems, head IMU, and stdio MCP. | `pip install awxr` | — | — |
 | [awblackbox](https://aitherium.github.io/awblackbox/) | Zero-video perception flight recorder & deterministic shadow-replay self-tuner — bounded RAM rings, zero-regression CI gates, Ed25519 flight receipts, CLI, and stdio MCP (Apache-2.0 open core). | `pip install awblackbox` | — | — |
 | [awkit](https://aitherium.github.io/awkit/) | Render an agent panel from a tool result — one component, any React app. | `git clone https://github.com/Aitherium/awkit` | 723 | 0 |
-| [awbeads](https://aitherium.github.io/awbeads/) | A spatial canvas for a page — arrange things, connect them, and keep the arrangement. | `git clone https://github.com/Aitherium/awbeads` | 76 | 13 |
+| [awbeads](https://aitherium.github.io/awbeads/) | A spatial canvas for a page — arrange things, connect them, and keep the arrangement. | `git clone https://github.com/Aitherium/awbeads` | — | — |
 | [awsprite](https://aitherium.github.io/awsprite/) | Hatch a companion that grows only from what you teach it, then take it home. | `pip install awsprite` | 34 | 8 |
-| [awbonsai](https://aitherium.github.io/awbonsai/) | Run a real model in the visitor's own browser — no server round trip, no upload. | `git clone https://github.com/Aitherium/awbonsai` | 21 | 2 |
+| [awbonsai](https://aitherium.github.io/awbonsai/) | Run a real model in the visitor's own browser — no server round trip, no upload. | `git clone https://github.com/Aitherium/awbonsai` | — | — |
 | [awasp](https://aitherium.github.io/awasp/) | Stream a multi-gigabyte model onto a device that cannot hold it all at once. | `git clone https://github.com/Aitherium/awasp` | 10 | 1 |
 | [awknowledge](https://aitherium.github.io/awknowledge/) | How to run a coding agent so the result survives — the laws, with evidence. | `read it — https://aitherium.github.io/awknowledge/` | 147 | 0 |
 | [awbrain](https://aitherium.github.io/awbrain/) | Your history as a wiki of linked markdown — claims pinned to the evidence. | `pip install awbrain` | 28 | 1 |
@@ -209,9 +209,9 @@ Every brick with its one-line purpose and status, and a Mermaid version of the m
 | [awlert](https://aitherium.github.io/awlert/) | Tamper-evident, Ed25519-signed and AES-256-GCM encrypted lifecycle alerts for services, container updates and atomic OS transitions. | `pip install awlert` | — | — |
 | [awport](https://aitherium.github.io/awport/) | Leased, firewall-gated, forward-secret encrypted TCP/UDP port forwarding across overlay meshes and untrusted hops. | `pip install awport` | — | — |
 | [awboot](https://aitherium.github.io/awboot/) | Verifiable PXE, iPXE, UEFI HTTP Boot, and in-place bootc bare-metal provisioning for x86_64 and aarch64 fleets. | `pip install awboot` | — | — |
-| [awdiscourse](https://aitherium.github.io/awdiscourse/) | Drive any Discourse forum from an agent — read threads, draft cited replies, verify webhooks, enforce FTC safeguards, and deploy with OIDC. | `pip install git+https://github.com/Aitherium/awdiscourse.git` | — | — |
+| [awdiscourse](https://aitherium.github.io/awdiscourse/) | Drive any Discourse forum from an agent — read threads, draft cited replies, verify webhooks, enforce FTC safeguards, and deploy with OIDC. | `pip install awdiscourse` | — | — |
 | [awcode](https://aitherium.github.io/awcode/) | Native Rust GPUI IDE for AitherOS, awnix & UprizeOS — wired to awrouter, Sovereign Fusion, and persistent agent sessions. | `git clone https://github.com/Aitherium/awcode` | 2,225 | 63 |
-| [awmusic](https://aitherium.github.io/awmusic/) | Sovereign audio deck — compose tracks locally, browse your library, and publish signed shares with zero external dependencies. | `pip install git+https://github.com/Aitherium/awmusic.git` | — | — |
+| [awmusic](https://aitherium.github.io/awmusic/) | Sovereign audio deck — compose tracks locally, browse your library, and publish signed shares with zero external dependencies. | `pip install awmusic` | — | — |
 | [awact](https://aitherium.github.io/awact/) | Out-of-band GitHub Actions runner substrate for autonomous host watchdogs, cloud LLM triage swarms, and fail-closed remote recovery. | `pip install awact` | 18 | 2 |
 
 *Files and tests are quoted from each repository's own published manifest, not
